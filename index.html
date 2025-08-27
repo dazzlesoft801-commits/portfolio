@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eterna Vogue - Fashion Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #F9F6F2; /* Cream White */
+            color: #121212; /* Midnight Black */
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(18, 18, 18, 0.8); /* Midnight Black with opacity */
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #B76E79; /* Rose Gold */
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: #F9F6F2; /* Cream White */
+            font-weight: 300;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #B76E79; /* Rose Gold */
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            background-image: url('https://via.placeholder.com/1920x1080?text=Hero+Image'); /* Replace with your hero image URL */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #F9F6F2; /* Cream White */
+            position: relative;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(18, 18, 18, 0.5); /* Overlay for readability */
+        }
+
+        #hero h1 {
+            font-size: 4rem;
+            z-index: 1;
+            margin-bottom: 1rem;
+        }
+
+        #hero p {
+            font-size: 1.5rem;
+            z-index: 1;
+            margin-bottom: 2rem;
+        }
+
+        #hero .cta-buttons {
+            z-index: 1;
+            display: flex;
+            gap: 1rem;
+        }
+
+        #hero .cta-buttons a {
+            background-color: #B76E79; /* Rose Gold */
+            color: #F9F6F2; /* Cream White */
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        #hero .cta-buttons a:hover {
+            background-color: #D9BFA9; /* Nude Beige */
+        }
+
+        /* Sections General */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #121212; /* Midnight Black */
+        }
+
+        /* About Section */
+        #about {
+            background-color: #D9BFA9; /* Nude Beige */
+            color: #121212;
+        }
+
+        #about .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        #about .category {
+            text-align: center;
+        }
+
+        #about .category img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        #about .category h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        #about .category p {
+            font-size: 1rem;
+        }
+
+        /* Projects Section */
+        #projects {
+            background-color: #F9F6F2; /* Cream White */
+        }
+
+        #projects .project-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        #projects .project {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        #projects .project:hover {
+            transform: translateY(-10px);
+        }
+
+        #projects .project img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        #projects .project-content {
+            padding: 1.5rem;
+        }
+
+        #projects .project h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        #projects .project p {
+            font-size: 1rem;
+        }
+
+        /* Blog Section */
+        #blog {
+            background-color: #D9BFA9; /* Nude Beige */
+        }
+
+        #blog .blog-posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        #blog .post {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        #blog .post img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        #blog .post-content {
+            padding: 1.5rem;
+        }
+
+        #blog .post h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        #blog .post p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        #blog .post .read-more {
+            color: #B76E79; /* Rose Gold */
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: #121212; /* Midnight Black */
+            color: #F9F6F2; /* Cream White */
+            text-align: center;
+        }
+
+        #contact form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        #contact input, #contact textarea {
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+            background-color: #F9F6F2; /* Cream White */
+            color: #121212;
+        }
+
+        #contact button {
+            background-color: #B76E79; /* Rose Gold */
+            color: #F9F6F2;
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        #contact button:hover {
+            background-color: #D9BFA9; /* Nude Beige */
+        }
+
+        /* Footer */
+        footer {
+            background-color: #121212; /* Midnight Black */
+            color: #F9F6F2;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #hero h1 {
+                font-size: 3rem;
+            }
+
+            #hero p {
+                font-size: 1.2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Eterna Vogue</div>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="hero">
+        <h1>Eterna Vogue</h1>
+        <p>Elevating Fashion with Timeless Elegance</p>
+        <div class="cta-buttons">
+            <a href="#projects">View Projects</a>
+            <a href="#contact">Get in Touch</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="categories">
+            <div class="category">
+                <img src="https://via.placeholder.com/400x400?text=Fashion+Design" alt="Fashion Design">
+                <h3>Fashion Design</h3>
+                <p>Creating innovative and sustainable fashion pieces that blend modern trends with classic styles.</p>
+            </div>
+            <div class="category">
+                <img src="https://via.placeholder.com/400x400?text=Styling" alt="Styling">
+                <h3>Styling</h3>
+                <p>Curating personalized looks for clients, events, and photoshoots to highlight individual beauty.</p>
+            </div>
+            <div class="category">
+                <img src="https://via.placeholder.com/400x400?text=Modelling" alt="Modelling">
+                <h3>Modelling</h3>
+                <p>Showcasing designs on runways and in campaigns, bringing visions to life with poise and grace.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Projects & Storytelling Resume</h2>
+        <div class="project-list">
+            <div class="project">
+                <img src="https://via.placeholder.com/300x300?text=Project+1" alt="Project 1">
+                <div class="project-content">
+                    <h3>Timeless Collection</h3>
+                    <p>A series of designs inspired by eternal beauty, blending nude tones with rose gold accents. This project tells the story of my journey from concept sketches to runway success.</p>
+                </div>
+            </div>
+            <div class="project">
+                <img src="https://via.placeholder.com/300x300?text=Project+2" alt="Project 2">
+                <div class="project-content">
+                    <h3>Urban Chic Styling</h3>
+                    <p>Styling for a city photoshoot, incorporating minimalist elements. The narrative revolves around transforming everyday wear into high fashion statements.</p>
+                </div>
+            </div>
+            <div class="project">
+                <img src="https://via.placeholder.com/300x300?text=Project+3" alt="Project 3">
+                <div class="project-content">
+                    <h3>Runway Moments</h3>
+                    <p>Modelling highlights from various shows, capturing the essence of movement and elegance in fashion storytelling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="blog">
+        <h2>Blog</h2>
+        <div class="blog-posts">
+            <div class="post">
+                <img src="https://via.placeholder.com/300x200?text=Blog+Post+1" alt="Blog Post 1">
+                <div class="post-content">
+                    <h3>The Rise of Sustainable Fashion</h3>
+                    <p>Exploring how eco-friendly materials are shaping the future of the industry.</p>
+                    <a href="#" class="read-more">Read More</a>
+                </div>
+            </div>
+            <div class="post">
+                <img src="https://via.placeholder.com/300x200?text=Blog+Post+2" alt="Blog Post 2">
+                <div class="post-content">
+                    <h3>Styling Tips for Fall</h3>
+                    <p>Layering techniques and color palettes to stay chic in cooler weather.</p>
+                    <a href="#" class="read-more">Read More</a>
+                </div>
+            </div>
+            <div class="post">
+                <img src="https://via.placeholder.com/300x200?text=Blog+Post+3" alt="Blog Post 3">
+                <div class="post-content">
+                    <h3>Behind the Scenes: A Model's Day</h3>
+                    <p>Insights into the preparation and excitement of fashion shows.</p>
+                    <a href="#" class="read-more">Read More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <form action="#" method="post">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        &copy; 2025 Eterna Vogue. All rights reserved.
+    </footer>
+</body>
+</html>
